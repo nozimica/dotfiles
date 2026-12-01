@@ -21,6 +21,10 @@ return {
     { "<leader>8", "<Cmd>BufferGoto 8<CR>", desc = "Go to buffer 8" },
     { "<leader>9", "<Cmd>BufferGoto 9<CR>", desc = "Go to buffer 9" },
     { "<leader>0", "<Cmd>BufferLast<CR>", desc = "Go to last buffer" },
+    { "H", "<Cmd>BufferPrevious<CR>", desc = "Prev Buffer" },
+    { "L", "<Cmd>BufferNext<CR>", desc = "Next Buffer" },
+    { "[b", "<Cmd>BufferPrevious<CR>", desc = "Prev Buffer" },
+    { "]b", "<Cmd>BufferNext<CR>", desc = "Next Buffer" },
     -- ---------------------------------------------------------------------------
     -- Management
     -- ---------------------------------------------------------------------------
