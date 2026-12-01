@@ -1,5 +1,7 @@
 -- Register OSC 52 as the clipboard provider (for + and * registers)
 -- but do NOT set vim.o.clipboard = "unnamedplus"
+vim.opt.clipboard = ""
+
 vim.g.clipboard = {
   name = "OSC 52",
   copy = {

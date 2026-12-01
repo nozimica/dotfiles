@@ -1,6 +1,13 @@
 -- ---------------------------------------------------------------------------
 -- yank
 -- ---------------------------------------------------------------------------
+-- Plain y/yank stays in Neovim registers only.
+-- The OSC 52 provider (see options.lua) only fires when register "+" is
+-- written, so the system clipboard is touched exclusively by these mappings:
+
+-- vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
+-- vim.keymap.set("n", "<leader>yy", '"+yy', { desc = "Yank line to system clipboard" })
+
 -- With these (yanky handles the yank, OSC 52 copies to clipboard):
 vim.keymap.set( "v", "<leader>y", function()
   vim.cmd("normal! y")  -- yanky captures this
@@ -35,7 +42,3 @@ end, { noremap = true, silent = true, desc = "Yank absolute directory path"  })
 -- ---------------------------------------------------------------------------
 vim.keymap.set("n", "<leader>r", "<cmd>LspRestart<cr>", { desc = "Restart LSP" })
 vim.keymap.set("n", "<leader>xc", "<cmd>Trouble close<cr>", { desc = "Close Trouble Window" })
-
--- move blocks in VISUAL mode
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
