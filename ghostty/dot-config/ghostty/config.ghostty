@@ -1,16 +1,16 @@
 # Copy terminfo to remote hosts on SSH so TERM renders correctly (no xterm fallback)
-shell-integration-features = ssh-terminfo,ssh-env
+shell-integration-features = ssh-terminfo,ssh-env,no-cursor
 
 # font-family = JetBrainsMono Nerd Font
 #font-family = CaskaydiaCove Nerd Font Propo
-font-family = CaskaydiaCove NFM ExtraLight
-#font-family = FantasqueSansM Nerd Font
+#font-family = CaskaydiaCove NFM ExtraLight
+font-family = FantasqueSansM Nerd Font
 #font-family = VictorMono NFM Medium
 #font-family = 0xProto Nerd Font
 #font-family = RecMono Nerd Font
 
 font-feature=-liga
-font-size = 14
+font-size = 12
 font-thicken = true
 # theme = nordfox
 
@@ -29,6 +29,8 @@ macos-titlebar-style = tabs
 keybind = performable:ctrl+c=copy_to_clipboard
 selection-clear-on-copy = true
 
+clipboard-read = allow
+
 # Unbind this in macOS to avoid conflicts with Vim
 keybind = cmd+w=unbind
 #keybind=ctrl+shift+w=close_window
@@ -45,7 +47,7 @@ unfocused-split-opacity = 0.7
 window-padding-y = 0
 
 # shell-integration-features = no-cursor
-cursor-style = block
+# cursor-style = block
 cursor-style-blink = true
 # mouse-scroll-multiplier = 0.8
 
