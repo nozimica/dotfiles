@@ -38,6 +38,14 @@ vim.keymap.set( "n", "<leader>yd", function()
 end, { noremap = true, silent = true, desc = "Yank absolute directory path"  })
 
 -- ---------------------------------------------------------------------------
+-- multicursor
+-- ---------------------------------------------------------------------------
+vim.keymap.set("n", "<leader>i", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear multicursors" })
+
+-- ---------------------------------------------------------------------------
 -- misc
 -- ---------------------------------------------------------------------------
 vim.keymap.set("n", "<leader>r", "<cmd>LspRestart<cr>", { desc = "Restart LSP" })
