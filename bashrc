@@ -449,12 +449,12 @@ function selection_picker {
     printf -- "${left_margin}${C_TL}${horiz_separator}${C_TR}\n"
     printf -- "${left_margin}${C_VR}${C_BOLD}${sel_title}${C_DEFAULT}${space_after_title:${#sel_title}}${C_VR}\n"
     printf -- "${left_margin}${C_C1}${horiz_separator}${C_C2}\n"
-    local j=0
     local actual_indexes=()
     declare -A actual_indexes_chars
     local actual_elements=()
     # Chars starting with 96+1 is a, and 64+1 is A. We need to show lowercase first, and then uppercase, hence the trick below
     local STARTING_CHAR_IDX=96
+    local i j=0 j_char
     for (( i=1; i<${#sel_options[@]}+1; i++ )); do
         local option_i=${sel_options[$i-1]}
         if [[ -z ${option_i} || ${option_i} == "---" ]]; then
@@ -492,12 +492,12 @@ function selection_picker {
     if [[ -z ${user_selection} ]]; then
         echo "Operation aborted."
         return 1
-    elif [[ ${user_selection} -ge 1 ]] && [[ ${user_selection} -le ${j} ]] ; then
-        user_selection=${actual_indexes[${user_selection}-1]}
+    elif [[ ${user_selection} =~ ^[0-9]{1,4}$ ]] && (( 10#${user_selection} >= 1 && 10#${user_selection} <= j)) ; then
+        user_selection=${actual_indexes[10#${user_selection}-1]}
         index_user_selection=${user_selection}
         user_selection_inner=${sel_options[${user_selection}-1]}
         return 0
-    elif [[ ${user_selection} -ge "a" ]] && [[ ${user_selection} -le "${j_char}" ]] ; then
+    elif [[ ${user_selection} =~ ^[a-zA-Z]$ ]] && [[ -n ${actual_indexes_chars[${user_selection}]+set} ]] ; then
         user_selection=${actual_indexes_chars[${user_selection}]}
         index_user_selection=${user_selection}
         user_selection_inner=${sel_options[${user_selection}-1]}
